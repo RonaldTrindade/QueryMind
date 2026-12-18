@@ -1,0 +1,15 @@
+services:
+  postgres:
+    profiles: ['dev-db']
+    image: 'postgres:16-alpine'
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-querymind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_USER: ${POSTGRES_USER:-querymind}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:
